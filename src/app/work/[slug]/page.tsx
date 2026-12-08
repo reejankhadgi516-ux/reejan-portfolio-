@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { projectOrganizations, projects, site } from "@/data/portfolio";
+import { PageFrame, ProjectVisual } from "@/components/PortfolioPage";
+import { CaseStudyGallery } from "@/components/CaseStudyGallery";
+import { getPortfolioContent } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
+
+export function generateStaticParams() { return projects.map(({ slug }) => ({ slug })); }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params; const project = (await getPortfolioContent()).projects.find((p) => p.slug === slug);
+  return project ? pageMetadata(`/work/${slug}`, project.title, project.overview, project.image || site.heroImage) : { title: "Work", robots: { index: false, follow: false } };
+}
+export default async function WorkDetail({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params; const allProjects = (await getPortfolioContent()).projects; const project = allProjects.find((p) => p.slug === slug); if (!project) notFound();
+  const nextProject = allProjects[(allProjects.findIndex((p) => p.slug === slug) + 1) % allProjects.length];
+  return <PageFrame><article className="detail-page">
+    <div className="detail-content"><div className="section-label"><span>SELECTED CONTRIBUTION / {project.index}</span><span>{project.category}</span></div><h1>{project.title}</h1><p className="detail-disclaimer">{project.organization || projectOrganizations[slug]} · {project.role}</p><ProjectVisual project={project}/>
+    <div className="detail-grid"><div><h2 className="detail-index">01 / OVERVIEW</h2><p>{project.overview}</p></div>{project.objective && <div><h2 className="detail-index">02 / OBJECTIVE</h2><p>{project.objective}</p></div>}{project.responsibilities.length > 0 && <div><h2 className="detail-index">03 / RESPONSIBILITIES</h2><ul>{project.responsibilities.map((item) => <li key={item}>{item}</li>)}</ul></div>}{project.process && <div><h2 className="detail-index">04 / CREATIVE PROCESS</h2><p>{project.process}</p></div>}</div>
+    <CaseStudyGallery images={[project.image, ...(project.extraImages ?? [])].filter((src): src is string => Boolean(src))} title={project.title} />{project.outcomes && <section className="detail-outcomes"><h2>Verified outcomes</h2><p>{project.outcomes}</p></section>}{project.sourceUrl && <a className="detail-source" href={project.sourceUrl} target="_blank" rel="noopener noreferrer">View the source ↗</a>}<nav className="case-navigation" aria-label="Project navigation"><Link href="/work" className="detail-back">← Return to selected work</Link>{nextProject && nextProject.slug !== slug && <Link href={`/work/${nextProject.slug}`}>Next: {nextProject.title} ↗</Link>}</nav></div>
+  </article></PageFrame>;
+}

@@ -1,0 +1,88 @@
+export const site = {
+  name: "Reejan Khadgi",
+  headline: "Creativity meets digital.",
+  heroDescription: "Design, content, and artistic curiosity from Kathmandu, Nepal.",
+  aboutHeadline: "A creative mind at the intersection of visual culture and the digital world.",
+  domain: "https://reejankhadgi.com.np",
+  seoDescription: "Reejan Khadgi is a multidisciplinary creative working across design, digital content, and the arts in Kathmandu, Nepal.",
+  location: "Kathmandu, Nepal",
+  email: "reejankhadgi.516@gmail.com",
+  phone: "+977 9864598891",
+  showPhone: true,
+  resumeUrl: "/Reejan_Khadgi_Resume_Updated.pdf",
+  socialLinks: [{ label: "Medium", url: "https://medium.com/@reejankhadgi.516" }],
+  titles: ["Graphic Designer", "Digital Marketer", "CMS & Content Curator", "Creative Writer", "Musician"],
+  introduction: "I work across graphic design, social media, website content, and the arts—bringing care to both how ideas look and how they reach people.",
+  writingUrl: "https://medium.com/@reejankhadgi.516/time-8797bdc2a535",
+  mediumProfileUrl: "https://medium.com/@reejankhadgi.516",
+  heroImage: "/images/hero-portrait.webp",
+  aboutImage: "/images/about-garden.webp",
+  musicImage: "/images/music-sunset.webp",
+  liveImage: "/images/live-performance.webp",
+};
+
+export const disciplines = [
+  { number: "01", title: "Graphic Design", href: "/work?category=design", short: "Visual ideas, made tangible.", skills: ["Social media design", "Campaign graphics", "Featured images", "Digital assets"] },
+  { number: "02", title: "Digital Marketing", href: "/work?category=marketing", short: "The message meets its audience.", skills: ["Social media management", "Meta Ads support", "Content planning", "SEO & content auditing"] },
+  { number: "03", title: "CMS Management", href: "/work?category=cms", short: "Thoughtful content, well kept.", skills: ["Website content management", "Content publishing", "Tour and jobs content", "Content organization"] },
+  { number: "04", title: "Creative Arts", href: "/journal", short: "A space to stay curious.", skills: ["Creative writing", "Poetry", "Guitar & music", "Live performance"] },
+];
+
+export type Project = {
+  slug: string;
+  organization?: string;
+  filters?: string[];
+  category: string;
+  title: string;
+  index: string;
+  visual: string;
+  image?: string;
+  extraImages?: string[];
+  role: string;
+  sourceUrl?: string;
+  overview: string;
+  objective: string;
+  responsibilities: string[];
+  process: string;
+  outcomes?: string;
+};
+
+// Scope is intentionally limited to the supplied work areas; website ownership is not implied.
+export const projects: Project[] = [
+  { slug: "bytecode-social", category: "Graphic & Social Media Design", title: "Design for the feed", index: "01", visual: "social", image: "/images/bytecode-social-refund.webp", extraImages: ["/images/bytecode-social-fathers-day.webp"], role: "Graphic design · Social media support", sourceUrl: "https://www.instagram.com/bytecode_developers/", overview: "Selected social media design references from Bytecode Developers, spanning service messaging and occasion-based posts.", objective: "Communicate Bytecode's messages clearly in formats made for social channels.", responsibilities: ["Graphic design support", "Social media management"], process: "The supplied examples show different approaches to hierarchy, imagery, and bilingual messaging. Specific post authorship can be noted when confirmed.", outcomes: undefined },
+  { slug: "bytecode-website", category: "CMS & Website Content", title: "A site in motion", index: "02", visual: "website", image: "/images/bytecode-website.webp", extraImages: ["/images/bytecode-content.webp"], role: "Website content management · CMS publishing", sourceUrl: "https://bytecodedevelopers.com/", overview: "Content and publishing support for Bytecode Developers' website. The screenshots show the wider team website as context.", objective: "Keep service and editorial content accurate, organized, and presentable online.", responsibilities: ["CMS content publishing", "Website content management", "Content and SEO support"], process: "Work across service pages and published content, with attention to structure, presentation, and ongoing updates. This case study does not claim design or development of the entire website.", outcomes: undefined },
+  { slug: "halkhabar-jobs", category: "Content & Featured Images", title: "Jobs, made visible", index: "03", visual: "jobs", image: "/images/halkhabar-jobs.webp", role: "Jobs content · Featured image work", sourceUrl: "https://www.halkhabarnews.com/", overview: "Jobs content and featured image work for Halkhabarnews. The screenshot documents the publication context, not ownership of the website.", objective: "Help job stories read clearly and stand out in a busy news feed.", responsibilities: ["Jobs content support", "Featured image work", "Publishing support"], process: "Prepare content and imagery for repeatable job-post formats, checking hierarchy and clarity before publication.", outcomes: undefined },
+  { slug: "travel-cms", category: "Travel & Tour CMS", title: "Journeys in the CMS", index: "04", visual: "travel", image: "/images/boundless-cms.webp", role: "Tour content · CMS support", sourceUrl: "https://boundlessadventure.com/", overview: "Travel and tour content management work associated with Boundless Adventure. The narrow supplied page capture is shown as a reference strip.", objective: "Support detailed tour pages with structured, readable content.", responsibilities: ["Tour content publishing", "CMS updates", "Website content support"], process: "Organize trip information, page sections, and supporting copy in the CMS. This is a content contribution, not a claim to the full website.", outcomes: undefined },
+  { slug: "creative-writing", category: "Creative Writing", title: "Words with room to breathe", index: "05", visual: "writing", role: "Creative writing · Medium", sourceUrl: "https://medium.com/@reejankhadgi.516/time-8797bdc2a535", overview: "A personal writing space for reflective work, including a piece published on Medium.", objective: "Make room for ideas that are best expressed in words.", responsibilities: ["Writing", "Editing"], process: "The linked Medium piece is presented as a writing sample. Add an excerpt here only with Reejan's preferred text.", outcomes: undefined },
+  { slug: "music-performance", category: "Music & Performance", title: "Outside the frame", index: "06", visual: "music", image: "/images/live-performance.webp", extraImages: ["/images/music-sunset.webp"], role: "Guitar · Live performance", overview: "Music as an ongoing part of Reejan's creative practice, from quiet guitar sessions to live performance.", objective: "Create and share music through practice and performance.", responsibilities: ["Guitar", "Live musical performance"], process: "A personal artistic practice shown through the supplied performance and sunset photographs.", outcomes: undefined },
+];
+
+export const projectOrganizations: Record<string, string> = {
+  "bytecode-social": "Bytecode Developers",
+  "bytecode-website": "Bytecode Developers",
+  "halkhabar-jobs": "Halkhabarnews",
+  "travel-cms": "Boundless Adventure",
+  "creative-writing": "Personal writing",
+  "music-performance": "Personal practice",
+};
+
+export const projectFilters: Record<string, string[]> = {
+  design: ["bytecode-social", "halkhabar-jobs"],
+  marketing: ["bytecode-social", "bytecode-website", "halkhabar-jobs"],
+  cms: ["bytecode-website", "halkhabar-jobs", "travel-cms"],
+  creative: ["creative-writing", "music-performance"],
+};
+
+export const experience = [
+  { place: "Bytecode Developers", detail: "Digital Marketing & Creative Intern. Branded social graphics, CMS publishing, website content, SEO metadata and audits, social media management, and Meta Ads support." },
+  { place: "SN Second-Hand Books", detail: "Book supply, product handling and sales, and relationships with publishers and customers." },
+  { place: "Arossence & Herbal Products", detail: "Product promotion and event participation at Area13 marketplace and cultural events." },
+  { place: "Live events", detail: "Band performances with local artists, guitar, and live music." },
+];
+
+export const education = [
+  { title: "Bachelor of Business Administration", detail: "Currently pursuing" },
+  { title: "+2 in Computer Science", detail: "Premier International College · 2022" },
+  { title: "Basic Graphic Design Course", detail: "" },
+  { title: "Advanced Guitar Certification", detail: "Nepal Music College" },
+];

@@ -1,0 +1,8 @@
+import Link from "next/link";
+import { PageFrame } from "@/components/PortfolioPage";
+import { site } from "@/data/portfolio";
+import { getPortfolioContent } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("/journal", "Journal", "Writing and creative reflections by Reejan Khadgi.");
+export default async function JournalPage() { const content = await getPortfolioContent(); const entries = content.journal.length ? content.journal : [{ slug: "time", title: "Time", excerpt: "A reflective piece by Reejan Khadgi, published on Medium.", externalUrl: content.site.writingUrl || site.writingUrl }]; return <PageFrame><section className="editorial-page journal-page section-pad"><div className="section-label"><span>05 /</span><span>Journal</span></div><div className="editorial-opening"><p className="editorial-index">WORDS / THOUGHTS / TIME</p><h1>Room for<br /><em>reflection.</em></h1><p>Writing is where observations can slow down and find their shape.</p></div>{entries.map((entry, i) => <div className="journal-feature" key={entry.slug}><span>{String(i + 1).padStart(2, "0")} / PUBLISHED WRITING</span><div><h2>{entry.title}</h2><p>{entry.excerpt}</p>{"body" in entry && entry.body?.length ? <Link className="text-link" href={`/journal/${entry.slug}`}>Read entry ↗</Link> : <a className="text-link" href={entry.externalUrl || content.site.writingUrl} target="_blank" rel="noopener noreferrer">Read the piece ↗</a>}</div></div>)}<div className="journal-tail"><p>Poetry, notes, and new writing will live here as they are published.</p><Link href="/music">Continue to music ↗</Link></div></section></PageFrame>; }
