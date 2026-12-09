@@ -42,13 +42,16 @@ export async function getPortfolioContent(): Promise<PortfolioContent> {
     const mergedSite = { ...site, ...Object.fromEntries(Object.entries(settings).filter(([, value]) => value !== null && value !== undefined && value !== "")), heroImage: settings.heroImageUrl || site.heroImage, aboutImage: settings.aboutImageUrl || site.aboutImage, musicImage: settings.musicImageUrl || site.musicImage, liveImage: settings.liveImageUrl || site.liveImage, resumeUrl: settings.resumeUrl || site.resumeUrl } as typeof site;
     const cmsReady = Boolean(content.settings);
     const remoteProjects = (content.projects ?? []).filter((project) => project.slug && !project.hidden).sort((a, b) => (a.featuredOrder ?? 9999) - (b.featuredOrder ?? 9999));
-    const mergedProjects = cmsReady ? remoteProjects.map((project, index): Project => ({
-      slug: project.slug!, index: String(index + 1).padStart(2, "0"), title: project.title || "Untitled",
-      organization: project.organization, category: project.category || "Creative work", filters: project.filters || [],
-      visual: project.visual || "website", role: project.role || "Contribution", overview: project.overview || "",
-      objective: project.objective || "", responsibilities: project.responsibilities || [], process: project.process || "",
-      outcomes: project.outcomes, sourceUrl: project.sourceUrl, image: project.image, extraImages: project.extraImages,
-    })) : projects;
+    const mergedProjects = cmsReady ? remoteProjects.map((project, index): Project => {
+      const bundled = projects.find((item) => item.slug === project.slug);
+      return {
+        slug: project.slug!, index: String(index + 1).padStart(2, "0"), title: project.title || "Untitled",
+        organization: project.organization || bundled?.organization, category: project.category || "Creative work", filters: project.filters || [],
+        visual: project.visual || "website", role: project.role || "Contribution", overview: project.overview || "",
+        objective: project.objective || "", responsibilities: project.responsibilities || [], process: project.process || "",
+        outcomes: project.outcomes, sourceUrl: project.sourceUrl, image: project.image || bundled?.image, extraImages: project.extraImages,
+      };
+    }) : projects;
     const managedDisciplines = cmsReady ? disciplines.map((discipline) => ({ ...discipline, skills: (content.skills ?? []).filter((skill) => skill.discipline === discipline.title).map((skill) => skill.title) })) : disciplines;
     return { site: mergedSite, projects: mergedProjects, experience: cmsReady ? content.experience ?? [] : experience, education: cmsReady ? content.education ?? [] : education, disciplines: managedDisciplines, journal: content.journal ?? [], music: content.music ?? [] };
   } catch (error) {

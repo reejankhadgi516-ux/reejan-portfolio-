@@ -10,6 +10,24 @@ export default defineConfig({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "missingProjectId",
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
   basePath: "/admin",
-  plugins: [structureTool()],
+  plugins: [structureTool({
+    structure: (S) => S.list().title("Portfolio editor").items([
+      S.listItem().title("Start here · Site, photos & contact").id("siteSettings").child(S.document().schemaType("siteSettings").documentId("siteSettings")),
+      S.divider(),
+      S.documentTypeListItem("project").title("Work samples & case studies"),
+      S.documentTypeListItem("journalEntry").title("Writing & poetry"),
+      S.documentTypeListItem("musicEntry").title("Music & performances"),
+      S.divider(),
+      S.documentTypeListItem("experienceEntry").title("Experience"),
+      S.documentTypeListItem("educationEntry").title("Education & certificates"),
+      S.documentTypeListItem("skill").title("Skills shown in the doors"),
+      S.divider(),
+      S.documentTypeListItem("projectCategory").title("Optional categories"),
+      S.documentTypeListItem("mediaAsset").title("Media notes"),
+    ]),
+  })],
+  document: {
+    newDocumentOptions: (previous) => previous.filter((item) => item.templateId !== "siteSettings"),
+  },
   schema: { types: schemaTypes },
 });

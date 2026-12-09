@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -83,6 +83,7 @@ export function Doors({ items = disciplines }: { items?: typeof disciplines }) {
 }
 
 function ProjectVisual({ project }: { project: Project }) {
+  if (project.visual === "poster" && project.image) return <div className="project-visual visual-poster"><Image src={project.image} alt={`${project.title} artwork`} fill sizes="(max-width: 700px) 92vw, 70vw" /></div>;
   if (project.visual === "writing") return <div className="project-visual visual-writing" aria-label="Creative writing editorial preview" role="img"><span className="writing-corner">NOTES / 01</span><span className="writing-word">time<span>.</span></span><span className="writing-bottom">WORDS HAVE THEIR OWN RHYTHM.</span></div>;
   if (project.visual === "travel" && project.image) return <div className="project-visual visual-travel"><div className="travel-copy"><span>TOUR CONTENT / CMS</span><strong>Stories for<br/>the journey.</strong><small>A supplied page capture, presented in context.</small></div><div className="travel-image"><Image src={project.image} alt="Narrow capture of a Boundless Adventure tour page" fill sizes="150px"/></div></div>;
   if (project.visual === "social" && project.image) return <div className="project-visual visual-social"><div className="social-stack">{project.extraImages?.[0] && <div className="social-sheet social-sheet-back"><Image src={project.extraImages[0]} alt="Supporting social media design reference" fill sizes="260px"/></div>}<div className="social-sheet social-sheet-front"><Image src={project.image} alt={`${project.title} social media design reference`} fill sizes="400px"/></div></div><span className="visual-index">{project.index} / {project.category}</span></div>;
@@ -91,12 +92,27 @@ function ProjectVisual({ project }: { project: Project }) {
 }
 
 export function ProjectGallery({ items = projects }: { items?: Project[] }) {
-  return <div className="project-grid">{items.map((project, i) => <Reveal key={project.slug} className={i === 0 ? "project-item project-feature" : "project-item"}><Link href={`/work/${project.slug}`} aria-label={`View ${project.title} case study`}><ProjectVisual project={project}/><div className="project-info"><div className="project-meta"><span>{project.index} / {project.category}</span><Arrow diagonal/></div><h3>{project.title}</h3><p className="project-summary">{project.overview}</p><span className="project-status">{project.role}</span></div></Link></Reveal>)}</div>;
+  const rail = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const reduced = useReducedMotion();
+  const moveTo = (index: number) => {
+    const next = Math.max(0, Math.min(items.length - 1, index));
+    rail.current?.scrollTo({ left: next * rail.current.clientWidth, behavior: reduced ? "instant" : "smooth" });
+    setActive(next);
+  };
+  if (!items.length) return null;
+  return <div className="project-rail-wrap">
+    <div className="project-rail-top"><span>WORK / {String(active + 1).padStart(2, "0")} — {String(items.length).padStart(2, "0")}</span><div className="project-rail-controls"><span>SCROLL OR SWIPE TO EXPLORE</span><button type="button" onClick={() => moveTo(active - 1)} disabled={active === 0} aria-label="Previous project">←</button><button type="button" onClick={() => moveTo(active + 1)} disabled={active === items.length - 1} aria-label="Next project">→</button></div></div>
+    <div className="project-rail" ref={rail} role="region" aria-label="Selected project gallery" tabIndex={0} onScroll={(event) => { const width = event.currentTarget.clientWidth; if (width) setActive(Math.max(0, Math.min(items.length - 1, Math.round(event.currentTarget.scrollLeft / width)))); }} onKeyDown={(event) => { if (event.key === "ArrowRight") { event.preventDefault(); moveTo(active + 1); } if (event.key === "ArrowLeft") { event.preventDefault(); moveTo(active - 1); } }}>
+      {items.map((project) => <article className="project-slide" key={project.slug}><Link href={`/work/${project.slug}`} aria-label={`View ${project.title} case study`}><ProjectVisual project={project}/><div className="project-slide-copy"><span className="project-slide-kicker">{project.index} / {project.category}</span><div><h3>{project.title}</h3><p>{project.overview}</p></div><span className="project-slide-role">{project.role}</span><span className="project-slide-link">Explore case study <Arrow diagonal/></span></div></Link></article>)}
+    </div>
+    <div className="project-rail-progress" aria-hidden="true"><span style={{ transform: `translateX(${active * 100}%)`, width: `${100 / items.length}%` }}/></div>
+  </div>;
 }
 
 export function Work({ category, items = projects }: { category?: string; items?: Project[] }) {
   const shown = category && projectFilters[category] ? items.filter((project) => project.filters ? project.filters.includes(category) : projectFilters[category].includes(project.slug)) : items;
-  return <section id="work" className="work-section section-pad"><div className="work-heading"><SectionLabel number="03 /">Selected work</SectionLabel><div><h1>Selected<br/><em>contributions.</em></h1><p>Design, publishing, content, writing, and performance—each piece shown with its actual scope.</p></div><span className="work-count">INDEX / {String(shown.length).padStart(2, "0")}</span></div><nav className="work-filters" aria-label="Filter work"><Link href="/work" aria-current={!category ? "page" : undefined}>All work</Link>{Object.keys(projectFilters).map((key) => <Link key={key} href={`/work?category=${key}`} aria-current={category === key ? "page" : undefined}>{key}</Link>)}</nav><ProjectGallery items={shown}/></section>;
+  return <section id="work" className="work-section section-pad"><div className="work-heading"><SectionLabel number="03 /">Selected work</SectionLabel><div><h1>Selected<br/><em>contributions.</em></h1><p>Design, publishing, content, writing, and performance—each piece shown with its actual scope.</p></div><span className="work-count">INDEX / {String(shown.length).padStart(2, "0")}</span></div><nav className="work-filters" aria-label="Filter work"><Link href="/work" aria-current={!category ? "page" : undefined}>All work</Link>{Object.keys(projectFilters).map((key) => <Link key={key} href={`/work?category=${key}`} aria-current={category === key ? "page" : undefined}>{key}</Link>)}</nav><ProjectGallery key={category || "all"} items={shown}/></section>;
 }
 
 export function Experience({ items = experience, studies = education, liveImage = site.liveImage }: { items?: typeof experience; studies?: typeof education; liveImage?: string }) {

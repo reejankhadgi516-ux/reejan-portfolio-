@@ -55,6 +55,8 @@ export const projects: Project[] = [
   { slug: "travel-cms", category: "Travel & Tour CMS", title: "Journeys in the CMS", index: "04", visual: "travel", image: "/images/boundless-cms.webp", role: "Tour content · CMS support", sourceUrl: "https://boundlessadventure.com/", overview: "Travel and tour content management work associated with Boundless Adventure. The narrow supplied page capture is shown as a reference strip.", objective: "Support detailed tour pages with structured, readable content.", responsibilities: ["Tour content publishing", "CMS updates", "Website content support"], process: "Organize trip information, page sections, and supporting copy in the CMS. This is a content contribution, not a claim to the full website.", outcomes: undefined },
   { slug: "creative-writing", category: "Creative Writing", title: "Words with room to breathe", index: "05", visual: "writing", role: "Creative writing · Medium", sourceUrl: "https://medium.com/@reejankhadgi.516/time-8797bdc2a535", overview: "A personal writing space for reflective work, including a piece published on Medium.", objective: "Make room for ideas that are best expressed in words.", responsibilities: ["Writing", "Editing"], process: "The linked Medium piece is presented as a writing sample. Add an excerpt here only with Reejan's preferred text.", outcomes: undefined },
   { slug: "music-performance", category: "Music & Performance", title: "Outside the frame", index: "06", visual: "music", image: "/images/live-performance.webp", extraImages: ["/images/music-sunset.webp"], role: "Guitar · Live performance", overview: "Music as an ongoing part of Reejan's creative practice, from quiet guitar sessions to live performance.", objective: "Create and share music through practice and performance.", responsibilities: ["Guitar", "Live musical performance"], process: "A personal artistic practice shown through the supplied performance and sunset photographs.", outcomes: undefined },
+  { slug: "bytecode-christmas", category: "Seasonal Graphic Design", title: "A festive note for Bytecode", index: "07", visual: "poster", image: "/images/bytecode-christmas.webp", role: "Graphic design sample · Bytecode Developers", overview: "A supplied Christmas visual for Bytecode Developers, using a bold festive palette and brand-led message.", objective: "Present a seasonal greeting in Bytecode's visual context.", responsibilities: ["Seasonal graphic design reference", "Social media artwork"], process: "The original supplied artwork is shown intact, including its logo, typography, and contact details. Specific production credits can be refined in the CMS.", outcomes: undefined },
+  { slug: "imperial-christmas", category: "Seasonal Graphic Design", title: "A festive note for Imperial", index: "08", visual: "poster", image: "/images/imperial-christmas.webp", role: "Graphic design sample · Imperial Law Associates", overview: "A supplied Christmas visual for Imperial Law Associates, with a quieter palette and a more formal brand tone.", objective: "Present a seasonal greeting suited to Imperial's identity.", responsibilities: ["Seasonal graphic design reference", "Social media artwork"], process: "The original supplied artwork is shown intact, including its logo, typography, and contact details. Specific production credits can be refined in the CMS.", outcomes: undefined },
 ];
 
 export const projectOrganizations: Record<string, string> = {
@@ -64,11 +66,13 @@ export const projectOrganizations: Record<string, string> = {
   "travel-cms": "Boundless Adventure",
   "creative-writing": "Personal writing",
   "music-performance": "Personal practice",
+  "bytecode-christmas": "Bytecode Developers",
+  "imperial-christmas": "Imperial Law Associates",
 };
 
 export const projectFilters: Record<string, string[]> = {
-  design: ["bytecode-social", "halkhabar-jobs"],
-  marketing: ["bytecode-social", "bytecode-website", "halkhabar-jobs"],
+  design: ["bytecode-social", "halkhabar-jobs", "bytecode-christmas", "imperial-christmas"],
+  marketing: ["bytecode-social", "bytecode-website", "halkhabar-jobs", "bytecode-christmas"],
   cms: ["bytecode-website", "halkhabar-jobs", "travel-cms"],
   creative: ["creative-writing", "music-performance"],
 };
