@@ -157,3 +157,27 @@
 .detail-content h1{font-size:clamp(64px,8.6vw,130px);line-height:.96;letter-spacing:-.055em}
 @media(max-width:700px){.project-rail-top{align-items:flex-end}.project-rail-controls>span{display:none}.project-rail-controls button{width:38px;height:38px}.project-slide>a{display:flex;flex-direction:column;gap:0}.project-slide .project-visual,.featured-work .project-slide .project-visual{height:clamp(330px,105vw,510px)}.project-slide-copy{min-height:265px;padding:22px 2px 26px}.project-slide-copy h3{font-size:clamp(40px,12vw,60px);margin:13px 0 15px}.project-slide-copy p{font-size:13px;line-height:1.55}.project-slide-role{display:none}.project-slide-link{margin-top:24px}.detail-content h1{font-size:clamp(55px,12vw,92px);line-height:1}}
 @media(prefers-reduced-motion:reduce){.project-rail{scroll-behavior:auto}.project-rail-controls button,.project-rail-progress span,.project-slide-link .arrow{transition:none}}
+
+/* Portrait-led opening, inspired by editorial poster composition. */
+.site-header.site-header-home{position:absolute;inset:0 0 auto;z-index:20;background:transparent;border-color:#f7eacb45;color:#fff5df}
+.site-header-home .main-nav a:hover,.site-header-home .main-nav a[aria-current=page]{color:#f6ce32}
+.hero.hero-poster{position:relative;isolation:isolate;min-height:100svh;height:100svh;overflow:hidden;background:#654331;color:#fff4d9}
+.poster-photo{position:absolute;z-index:0;inset:0 2% 0 29%;mask-image:radial-gradient(ellipse 68% 78% at 54% 48%,#000 49%,transparent 99%);-webkit-mask-image:radial-gradient(ellipse 68% 78% at 54% 48%,#000 49%,transparent 99%)}
+.poster-photo img{object-fit:cover;object-position:center 30%}
+.poster-content{position:relative;z-index:2;min-height:100svh;padding:106px max(5.3vw,24px) 23px;display:flex;flex-direction:column}
+.poster-topline,.poster-footer{display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.poster-topline{color:#f7eed9d9}
+.hero-poster .poster-name{position:absolute;top:20%;left:max(5.3vw,24px);right:max(5.3vw,24px);z-index:3;margin:0;color:#f5cb28;font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:clamp(100px,min(15.5vw,23svh),220px);line-height:.8;letter-spacing:-.07em;text-transform:uppercase;white-space:nowrap;pointer-events:none}
+.poster-name span{display:block}.poster-name span+span{margin-top:6vh}
+.poster-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-top:auto;padding-bottom:26px}
+.poster-intro{width:min(410px,40vw)}.poster-intro>span{font-size:10px;font-weight:700;letter-spacing:.17em;color:#f5cb28}
+.poster-intro h2{font-family:var(--sans);font-size:clamp(28px,2.8vw,43px);font-weight:500;letter-spacing:-.045em;line-height:1.08;margin:12px 0 8px}.poster-intro h2 em{color:#f5cb28;white-space:nowrap}
+.poster-intro p{max-width:340px;font-size:13px;line-height:1.55;margin:0;color:#fff4d9d9}
+.poster-actions{display:flex;align-items:center;gap:22px;padding-bottom:4px}.poster-actions a{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;gap:16px}
+.poster-actions a:first-child{background:#f5cb28;color:#29221b;padding:17px 20px;transition:background .25s,transform .25s}.poster-actions a:first-child:hover{background:#fff3d0;transform:translateY(-3px)}
+.poster-actions a:last-child{border-bottom:1px solid #fff4d9;padding:11px 0}.poster-actions a:last-child:hover{color:#f5cb28}
+.poster-footer{border-top:1px solid #f7eacb55;padding-top:15px;color:#fff4d9d6}.poster-footer a:hover{color:#f5cb28}.poster-footer .title-rotator{color:#f5cb28;min-width:190px}
+@media(max-width:1100px){.hero-poster .poster-name{font-size:15.4vw}.poster-actions{gap:12px}.poster-intro{width:43vw}}
+@media(max-width:700px){.site-header.site-header-home{height:68px;padding:0 20px}.site-header-home .main-nav{background:#654331;border-color:#f7eacb55}.site-header-home .main-nav a{color:#fff4d9}.hero.hero-poster{height:auto;min-height:max(100svh,720px)}.poster-photo{inset:2% -24% 12% -24%;mask-image:radial-gradient(ellipse 45% 64% at 55% 43%,#000 48%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 45% 64% at 55% 43%,#000 48%,transparent 100%)}.poster-photo img{object-position:center 27%}.poster-content{min-height:max(100svh,720px);padding:92px 20px 20px}.poster-topline{font-size:8px}.poster-topline span:last-child{display:none}.hero-poster .poster-name{top:17%;left:20px;right:20px;font-size:clamp(59px,17.3vw,105px);line-height:.84;letter-spacing:-.07em}.poster-name span+span{margin-top:clamp(160px,25svh,250px)}.poster-bottom{display:block;padding-bottom:18px}.poster-intro{width:100%}.poster-intro>span{font-size:9px}.poster-intro h2{font-size:clamp(24px,7.5vw,34px);max-width:320px;margin:9px 0 5px}.poster-intro p{font-size:11px;max-width:270px}.poster-actions{justify-content:space-between;margin-top:20px}.poster-actions a{font-size:9px;gap:8px}.poster-actions a:first-child{padding:14px 13px}.poster-footer{font-size:8px;line-height:1.4}.poster-footer>a{display:none}.poster-footer .title-rotator{min-width:155px}}
+@media(max-width:360px){.hero-poster .poster-name{font-size:17vw}.poster-name span+span{margin-top:155px}.poster-topline{padding-top:5px}.poster-intro h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.poster-actions a:first-child{transition:none}.poster-actions a:first-child:hover{transform:none}}

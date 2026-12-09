@@ -21,7 +21,7 @@ export function Header() {
   const pathname = usePathname();
   useEffect(() => { if (!open) return; const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); }; window.addEventListener("keydown", onKeyDown); return () => window.removeEventListener("keydown", onKeyDown); }, [open]);
   const navItems = [["About", "/about"], ["Work", "/work"], ["Experience", "/experience"], ["Journal", "/journal"], ["Music", "/music"], ["Contact", "/contact"]];
-  return <header className="site-header">
+  return <header className={pathname === "/" ? "site-header site-header-home" : "site-header"}>
     <Link href="/" className="wordmark" aria-label="Reejan Khadgi home">RK</Link>
     <nav id="main-navigation" aria-label="Main navigation" className={open ? "main-nav is-open" : "main-nav"}>
       {navItems.map(([label, href]) => <Link key={href} href={href} aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined} onClick={() => setOpen(false)}>{label}</Link>)}
@@ -40,23 +40,16 @@ function RotatingTitle({ titles = site.titles }: { titles?: string[] }) {
 export function Hero({ data = site }: { data?: typeof site }) {
   const reduced = useReducedMotion();
   const [givenName, ...familyName] = data.name.split(/\s+/);
-  return <section className="hero" id="top">
-    <div className="hero-inner">
-      <div className="hero-topline"><span>Portfolio / 2026</span><span>Available for creative conversations</span></div>
-      <motion.div className="hero-name-wrap" initial={reduced ? false : { y: 38, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.85, ease }}><h1>{givenName}<br/><span>{familyName.join(" ")}</span></h1></motion.div>
-      <div className="hero-bottom">
-        <motion.div className="hero-copy" initial={reduced ? false : { y: 25, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.28, duration: 0.7, ease }}>
-          <div className="eyebrow"><span className="eyebrow-line"/> MULTIDISCIPLINARY CREATIVE</div>
-          <h2>{data.headline === site.headline ? <>Creativity<br/><em>meets digital.</em></> : data.headline}</h2>
-          <p>{data.heroDescription}</p>
-          <div className="hero-actions"><Link className="button-solid" href="/work">Explore my work <Arrow diagonal/></Link><Link className="text-link" href="/contact">Get in touch <Arrow diagonal/></Link></div>
-        </motion.div>
-        <motion.div className="portrait-block" initial={reduced ? false : { clipPath: "inset(100% 0 0 0)", opacity: 0 }} animate={{ clipPath: "inset(0% 0 0 0)", opacity: 1 }} transition={{ delay: 0.35, duration: 0.95, ease }}>
-          <div className="portrait-frame"><Image src={data.heroImage} alt="Reejan in a green jacket, black hoodie, cap, and glasses outdoors" fill priority sizes="(max-width: 700px) 76vw, 34vw"/></div>
-          <div className="portrait-caption"><span>FIG. 01 / REEJAN IN KATHMANDU</span></div>
-        </motion.div>
-      </div>
-      <div className="hero-footer"><span>Currently exploring <RotatingTitle titles={data.titles} /></span><Link href="/about" aria-label="Read about Reejan">Discover the story ↗</Link></div>
+  return <section className="hero hero-poster" id="top">
+    <motion.div className="poster-photo" initial={reduced ? false : { opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, ease }}><Image src={data.heroImage} alt="Reejan in a green jacket, black hoodie, cap, and glasses outdoors" fill priority sizes="(max-width: 700px) 100vw, 67vw" /></motion.div>
+    <div className="poster-content">
+      <div className="poster-topline"><span>RK / CREATIVE PORTFOLIO</span><span>KATHMANDU, NEPAL · 2026</span></div>
+      <motion.h1 className="poster-name" initial={reduced ? false : { y: 42, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .85, delay: .1, ease }}><span>{givenName}</span><span>{familyName.join(" ")}</span></motion.h1>
+      <motion.div className="poster-bottom" initial={reduced ? false : { y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .75, delay: .45, ease }}>
+        <div className="poster-intro"><span>MULTIDISCIPLINARY CREATIVE</span><h2>{data.headline === site.headline ? <>Creativity <em>meets digital.</em></> : data.headline}</h2><p>{data.heroDescription}</p></div>
+        <div className="poster-actions"><Link href="/work">Explore my work <Arrow diagonal /></Link><Link href="/contact">Contact <Arrow diagonal /></Link></div>
+      </motion.div>
+      <div className="poster-footer"><span>Currently exploring <RotatingTitle titles={data.titles} /></span><Link href="/about">Discover the story ↗</Link></div>
     </div>
   </section>;
 }
