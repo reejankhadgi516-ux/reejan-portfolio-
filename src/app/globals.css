@@ -344,6 +344,10 @@ main h2,main h3,.stacked-copy h3{font-weight:520;letter-spacing:-.03em;line-heig
 .portal-leaf{display:flex;align-items:center;justify-content:center;border:1px solid #e8dcc4;box-shadow:inset 0 0 0 10px #ffffff12;transform-origin:0 50%;will-change:transform}
 .portal-leaf>span{font-size:clamp(20px,2vw,32px);padding:14px 22px;background:#f7edda;color:var(--ink);text-align:center;max-width:220px;line-height:1.15}
 .portal-destination strong{font-weight:520;letter-spacing:-.04em;line-height:1.08;max-width:15ch}.portal-destination>span{font-size:9px;letter-spacing:.18em}
+.portal-actions{position:absolute;z-index:3;left:24px;right:24px;bottom:max(28px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:28px;visibility:hidden;opacity:0;animation:portal-actions-in .2s 1.2s forwards;font-size:13px}
+.portal-actions a,.portal-actions button{border:0;border-bottom:1px solid currentColor;padding:12px 0;background:none;color:var(--ink);cursor:pointer}
+@keyframes portal-actions-in{to{visibility:visible;opacity:1}}
+.work-loading h1{font-size:clamp(40px,6vw,86px);margin:45px 0 22px;max-width:16ch}.work-loading>p[role=status]{color:var(--muted);font-size:14px}.work-loading-preview{height:35vh;min-height:180px;margin-top:45px;border-top:1px solid var(--line);background:var(--paper-deep)}
 @media(min-width:701px){.hero.hero-studio{min-height:calc(100svh - 84px)}.studio-hero-inner{min-height:calc(100svh - 84px);padding-top:65px;padding-bottom:80px}.studio-hero-photo{top:8%;bottom:15%}}
 @media(max-width:700px){.studio-hero-inner{padding-top:50px}.studio-hero-copy>p{font-size:13px;max-width:38ch}.hero-studio h1{font-weight:540;letter-spacing:-.04em}.stacked-copy p{font-size:13px}.door-face:focus-visible{outline-offset:5px}.portal-destination strong{font-size:clamp(36px,11vw,62px)}}
 @media(prefers-reduced-motion:reduce){.practice-note{transform:none}.portal-leaf{will-change:auto}}

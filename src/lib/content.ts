@@ -37,7 +37,7 @@ export async function getPortfolioContent(): Promise<PortfolioContent> {
   if (!projectId || !dataset) return fallback;
 
   try {
-    const client = createClient({ projectId, dataset, apiVersion: "2025-02-19", useCdn: false, perspective: "published" });
+    const client = createClient({ projectId, dataset, apiVersion: "2025-02-19", useCdn: false, perspective: "published", timeout: 5000, maxRetries: 0 });
     const content = await client.fetch<RemoteContent>(query, {}, { next: { revalidate: 30 } });
     const settings = content.settings ?? {};
     const mergedSite = { ...site, ...Object.fromEntries(Object.entries(settings).filter(([, value]) => value !== null && value !== undefined && value !== "")), heroImage: settings.heroImageUrl || site.heroImage, aboutImage: settings.aboutImageUrl || site.aboutImage, musicImage: settings.musicImageUrl || site.musicImage, liveImage: settings.liveImageUrl || site.liveImage, resumeUrl: settings.resumeUrl || site.resumeUrl } as typeof site;

@@ -48,6 +48,13 @@ export type Project = {
 };
 
 // Scope is intentionally limited to the supplied work areas; website ownership is not implied.
+export const homeWorkSelection = [
+  { slug: "graphic-explorations" },
+  { slug: "bytecode-christmas" },
+  { slug: "graphic-explorations", galleryIndex: 3, title: "Keep it classic", role: "Graphic explorations · Music-inspired artwork", overview: "A music-inspired piece from the graphic explorations collection." },
+  { slug: "bytecode-social" },
+];
+
 export const projects: Project[] = [
   { slug: "graphic-explorations", organization: "Personal collection", category: "Graphic Design", filters: ["design", "creative"], title: "Graphic explorations", index: "10", visual: "poster", image: "/images/graphic-kiss.webp", extraImages: ["/images/graphic-crane.webp", "/images/graphic-spirit.webp", "/images/graphic-label.webp", "/images/graphic-classic.webp"], role: "Supplied graphic design collection", overview: "A collection of supplied graphic experiments, spanning bold lettering, a minimal symbol, expressive typography, label composition and music-inspired illustration.", objective: "Explore visual rhythm, contrast and expressive composition across different formats.", responsibilities: ["Graphic explorations", "Visual composition"], process: "Presented from the supplied files with the original artwork, type and marks preserved. These are personal collection samples; no client commission or brand partnership is implied." },
   { slug: "himalaya-heart-cms", organization: "Himalaya Heart Treks", category: "Travel & Tour CMS", filters: ["cms"], title: "Content for the Himalayas", index: "09", visual: "himalaya", role: "CMS & website content management", sourceUrl: "https://himalayaheart.com/", overview: "CMS and website content management contribution for Himalaya Heart Treks. The live site is presented as the publishing context; website design and development are not claimed.", objective: "Support clear, organized travel content within an established trekking website.", responsibilities: ["CMS content management", "Website content support"], process: "Content work within the existing website. Its public structure includes destinations, trekking regions, trip pages and a journal. Specific pages and editing tasks can be documented as further work samples are supplied." },

@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { disciplines, education, experience, projectFilters, projects, site, type Project } from "@/data/portfolio";
+import { disciplines, education, experience, projectFilters, projects, homeWorkSelection, site, type Project } from "@/data/portfolio";
 import type { PortfolioContent } from "@/lib/content";
 import { useSiteSettings } from "./SiteSettingsProvider";
 
@@ -76,18 +76,21 @@ export function Doors({ items = disciplines }: { items?: typeof disciplines }) {
   const reduced = useReducedMotion();
   const entering = useRef(false);
   const source = useRef<HTMLButtonElement | null>(null);
+  const navigating = useRef(false);
   const [portal, setPortal] = useState<{x:number;y:number;width:number;height:number;title:string;href:string;color:string} | null>(null);
+  const cancelEntry = () => { setPortal(null); setActive(null); entering.current = false; navigating.current = false; source.current?.focus(); };
   useEffect(() => {
     if (!portal) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const cancel = (event: KeyboardEvent) => { if (event.key === "Escape") { setPortal(null); setActive(null); entering.current = false; source.current?.focus(); } };
+    const cancel = (event: KeyboardEvent) => { if (event.key === "Escape") { cancelEntry(); } };
     window.addEventListener("keydown", cancel);
     return () => { document.body.style.overflow = previousOverflow; window.removeEventListener("keydown", cancel); };
   }, [portal]);
   const enter = (i: number, href: string, button: HTMLButtonElement) => {
     if (entering.current) return;
     entering.current = true;
+    navigating.current = false;
     router.prefetch(href);
     if (reduced) { router.push(href); return; }
     source.current = button;
@@ -103,7 +106,7 @@ export function Doors({ items = disciplines }: { items?: typeof disciplines }) {
       <div className="door-mobile-content" id={`door-mobile-${i}`} hidden={active !== i}><p>{door.short}</p><ul>{door.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul><Link className="door-destination" href={door.href}>Explore this practice ↗</Link></div>
     </div>)}</Reveal>
     <p className="section-footnote">A practice shaped by curiosity, craft, and the space between disciplines.</p>
-    {portal && createPortal(<motion.div className="door-portal" role="status" aria-label={`Entering ${portal.title}`} initial={{left:portal.x,top:portal.y,width:portal.width,height:portal.height,borderRadius:"48% 48% 2px 2px"}} animate={{left:0,top:0,width:"100vw",height:"100dvh",borderRadius:"0% 0% 0px 0px"}} transition={{duration:.72,delay:.16,ease}} onAnimationComplete={() => router.push(portal.href)}><motion.div className="portal-leaf" style={{backgroundColor:portal.color}} initial={{rotateY:0}} animate={{rotateY:-108}} transition={{duration:.7,ease}} aria-hidden="true"><span>{portal.title}</span></motion.div><motion.div className="portal-destination" initial={{opacity:0,scale:.94,y:12}} animate={{opacity:1,scale:1,y:0}} transition={{delay:.24,duration:.55,ease}}><span>SELECTED PRACTICE</span><strong>{portal.title}</strong><span>Reejan Khadgi / Portfolio</span></motion.div></motion.div>, document.body)}
+    {portal && createPortal(<motion.div className="door-portal" role="status" aria-label={`Entering ${portal.title}`} initial={{left:portal.x,top:portal.y,width:portal.width,height:portal.height,borderRadius:"48% 48% 2px 2px"}} animate={{left:0,top:0,width:"100vw",height:"100dvh",borderRadius:"0% 0% 0px 0px"}} transition={{duration:.5,delay:.08,ease}} onAnimationComplete={() => { if (!navigating.current) { navigating.current = true; router.push(portal.href); } }}><motion.div className="portal-leaf" style={{backgroundColor:portal.color}} initial={{rotateY:0}} animate={{rotateY:-108}} transition={{duration:.5,ease}} aria-hidden="true"><span>{portal.title}</span></motion.div><motion.div className="portal-destination" initial={{opacity:0,scale:.94,y:12}} animate={{opacity:1,scale:1,y:0}} transition={{delay:.16,duration:.4,ease}}><span>SELECTED PRACTICE</span><strong>{portal.title}</strong><span>Reejan Khadgi / Portfolio</span></motion.div><div className="portal-actions"><a href={portal.href}>Continue to the collection ↗</a><button type="button" onClick={cancelEntry}>Cancel</button></div></motion.div>, document.body)}
   </section>;
 }
 
@@ -164,7 +167,7 @@ function DesignExhibition({ items }: { items: Project[] }) {
 
 function StackedWork({ items, allViews = false }: {items: Project[]; allViews?: boolean}) {
   const scenes = items.flatMap(project => [{project,image:project.image,detail:0}, ...(allViews ? project.extraImages ?? [] : []).map((image,i)=>({project,image,detail:i+1}))]);
-  return <div className="stacked-work">{scenes.map(({project,image,detail},i)=><article className="stacked-project" style={{zIndex:i+1}} key={`${project.slug}-${detail}`}><div className="stacked-copy"><div className="stacked-meta"><span>{String(i+1).padStart(2,"0")} / {String(scenes.length).padStart(2,"0")}</span><span>{project.category}</span></div><div><h3>{project.title}</h3><p className="stacked-role">{project.role}</p><p>{project.overview}</p></div><Link className="stacked-link" href={`/work/${project.slug}`}>Explore project <Arrow diagonal/></Link></div><Link className="stacked-art" href={`/work/${project.slug}`} aria-label={`Explore ${project.title}${detail ? ` artwork ${detail+1}` : ""}`}>{project.visual === "travel" || project.slug === "himalaya-heart-cms" ? <ProjectVisual project={project}/> : image ? <Image src={image} alt={`${project.title} | original work sample ${detail+1}`} fill sizes="(max-width:700px) 90vw, 55vw"/> : <ProjectVisual project={project}/>}</Link></article>)}</div>;
+  return <div className="stacked-work">{scenes.map(({project,image,detail},i)=><article className="stacked-project" style={{zIndex:i+1}} key={`${project.slug}-${project.title}-${detail}`}><div className="stacked-copy"><div className="stacked-meta"><span>{String(i+1).padStart(2,"0")} / {String(scenes.length).padStart(2,"0")}</span><span>{project.category}</span></div><div><h3>{project.title}</h3><p className="stacked-role">{project.role}</p><p>{project.overview}</p></div><Link className="stacked-link" href={`/work/${project.slug}`}>Explore project <Arrow diagonal/></Link></div><Link className="stacked-art" href={`/work/${project.slug}`} aria-label={`Explore ${project.title}${detail ? ` artwork ${detail+1}` : ""}`}>{project.visual === "travel" || project.slug === "himalaya-heart-cms" ? <ProjectVisual project={project}/> : image ? <Image src={image} alt={`${project.title} | original work sample ${detail+1}`} fill sizes="(max-width:700px) 90vw, 55vw"/> : <ProjectVisual project={project}/>}</Link></article>)}</div>;
 }
 
 export function Work({ category, items = projects }: { category?: string; items?: Project[] }) {
@@ -202,8 +205,12 @@ export function SiteFooter() {
 }
 
 export function FeaturedWork({ items = projects }: { items?: Project[] }) {
-  const ordered = [...items].sort((a, b) => Number(b.visual === "poster") - Number(a.visual === "poster"));
-  return <section id="selected-work" className="work-section section-pad featured-work"><Reveal className="work-heading"><SectionLabel number="03 /">Selected work</SectionLabel><div><h2>Ideas in<br/><em>many forms.</em></h2><p>A small selection of design and content work. Explore the full collection for every project and its story.</p></div></Reveal><StackedWork items={ordered.slice(0, 4)}/><Link className="all-work-cta" href="/work"><span>Explore every project</span><span>{String(items.length).padStart(2, "0")} CONTRIBUTIONS · FULL CASE STUDIES</span><Arrow diagonal/></Link></section>;
+  const featured = homeWorkSelection.flatMap((selection) => {
+    const project = items.find(item => item.slug === selection.slug);
+    if (!project) return [];
+    return [{ ...project, title: selection.title || project.title, role: selection.role || project.role, overview: selection.overview || project.overview, image: selection.galleryIndex === undefined ? project.image : project.extraImages?.[selection.galleryIndex] || "/images/graphic-classic.webp", extraImages: [] }];
+  });
+  return <section id="selected-work" className="work-section section-pad featured-work"><Reveal className="work-heading"><SectionLabel number="03 /">Selected work</SectionLabel><div><h2>Ideas in<br/><em>many forms.</em></h2><p>A small selection of design and content work. Explore the full collection for every project and its story.</p></div></Reveal><StackedWork items={featured}/><Link className="all-work-cta" href="/work"><span>Explore every project</span><span>{String(items.length).padStart(2, "0")} CONTRIBUTIONS · FULL CASE STUDIES</span><Arrow diagonal/></Link></section>;
 }
 
 export function PageFrame({ children }: { children: React.ReactNode }) {
