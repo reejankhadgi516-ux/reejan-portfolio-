@@ -77,7 +77,7 @@ export function Doors({ items = disciplines }: { items?: typeof disciplines }) {
   const entering = useRef(false);
   const source = useRef<HTMLButtonElement | null>(null);
   const navigating = useRef(false);
-  const [portal, setPortal] = useState<{x:number;y:number;width:number;height:number;title:string;href:string;color:string} | null>(null);
+  const [portal, setPortal] = useState<{x:number;y:number;width:number;height:number;title:string;href:string;color:string;image:string} | null>(null);
   const cancelEntry = () => { setPortal(null); setActive(null); entering.current = false; navigating.current = false; source.current?.focus(); };
   useEffect(() => {
     if (!portal) return;
@@ -96,7 +96,7 @@ export function Doors({ items = disciplines }: { items?: typeof disciplines }) {
     source.current = button;
     const rect = button.getBoundingClientRect();
     setActive(i);
-    setPortal({x:rect.x,y:rect.y,width:rect.width,height:rect.height,title:items[i].title,href,color:getComputedStyle(button).backgroundColor});
+    setPortal({x:rect.x,y:rect.y,width:rect.width,height:rect.height,title:items[i].title,href,color:getComputedStyle(button).backgroundColor,image:["/images/graphic-kiss.webp","/images/bytecode-social-refund.webp","/images/bytecode-website.webp","/images/music-sunset.webp"][i] || "/images/graphic-kiss.webp"});
   };
   const [active, setActive] = useState<number | null>(null);
   return <section className="doors-section section-pad" id="disciplines"><div className="section-heading"><SectionLabel number="02 /">What I do</SectionLabel><h2>Four doors.<br/><em>Many ways to create.</em></h2><p>Open a door. Step into the work.</p></div>
@@ -106,7 +106,22 @@ export function Doors({ items = disciplines }: { items?: typeof disciplines }) {
       <div className="door-mobile-content" id={`door-mobile-${i}`} hidden={active !== i}><p>{door.short}</p><ul>{door.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul><Link className="door-destination" href={door.href}>Explore this practice ↗</Link></div>
     </div>)}</Reveal>
     <p className="section-footnote">A practice shaped by curiosity, craft, and the space between disciplines.</p>
-    {portal && createPortal(<motion.div className="door-portal" role="status" aria-label={`Entering ${portal.title}`} initial={{left:portal.x,top:portal.y,width:portal.width,height:portal.height,borderRadius:"48% 48% 2px 2px"}} animate={{left:0,top:0,width:"100vw",height:"100dvh",borderRadius:"0% 0% 0px 0px"}} transition={{duration:.5,delay:.08,ease}} onAnimationComplete={() => { if (!navigating.current) { navigating.current = true; router.push(portal.href); } }}><motion.div className="portal-leaf" style={{backgroundColor:portal.color}} initial={{rotateY:0}} animate={{rotateY:-108}} transition={{duration:.5,ease}} aria-hidden="true"><span>{portal.title}</span></motion.div><motion.div className="portal-destination" initial={{opacity:0,scale:.94,y:12}} animate={{opacity:1,scale:1,y:0}} transition={{delay:.16,duration:.4,ease}}><span>SELECTED PRACTICE</span><strong>{portal.title}</strong><span>Reejan Khadgi / Portfolio</span></motion.div><div className="portal-actions"><a href={portal.href}>Continue to the collection ↗</a><button type="button" onClick={cancelEntry}>Cancel</button></div></motion.div>, document.body)}
+    {portal && createPortal(
+      <motion.div className="door-portal" role="status" aria-label={`Entering ${portal.title}`}
+        initial={{left:portal.x,top:portal.y,width:portal.width,height:portal.height,borderRadius:"48% 48% 2px 2px"}}
+        animate={{left:0,top:0,width:"100vw",height:"100dvh",borderRadius:"0% 0% 0px 0px"}}
+        transition={{duration:.56,delay:.26,ease:[.4,0,.2,1]}}
+        onAnimationComplete={() => { if (!navigating.current) { navigating.current = true; router.push(portal.href); } }}>
+        <motion.div className="portal-leaf" style={{backgroundColor:portal.color}}
+          initial={{rotateY:0}} animate={{rotateY:-112}} transition={{duration:.58,ease:[.35,0,.2,1]}} aria-hidden="true">
+          <span>{portal.title}</span><i className="portal-handle"/>
+        </motion.div>
+        <motion.div className="portal-destination" initial={{scale:.86}} animate={{scale:1}} transition={{duration:.8,ease:[.4,0,.2,1]}}>
+          <div className="portal-copy"><span>STEP INSIDE</span><strong>{portal.title}</strong><span>Selected work by Reejan</span></div>
+          <div className="portal-artwork"><Image src={portal.image} alt="" fill priority sizes="(max-width:700px) 75vw, 50vw"/></div>
+        </motion.div>
+        <div className="portal-actions"><a href={portal.href}>Continue to the collection ↗</a><button type="button" onClick={cancelEntry}>Cancel</button></div>
+      </motion.div>, document.body)}
   </section>;
 }
 
