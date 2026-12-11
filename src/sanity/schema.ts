@@ -64,6 +64,7 @@ export const schemaTypes = [
     defineField({ name: "title", title: "Title", type: "string", validation: (R) => R.required() }),
     defineField({ name: "slug", title: "URL slug", type: "slug", options: { source: "title" }, validation: (R) => R.required() }),
     defineField({ name: "excerpt", title: "Excerpt", type: "text" }),
+    defineField({ name: "preview", title: "Lines shown on the Journal page", description: "A short passage from your writing. Line breaks are preserved.", type: "text" }),
     defineField({ name: "body", title: "Body", type: "array", of: [{ type: "block" }] }),
     defineField({ name: "cover", title: "Cover image", type: "image", options: { hotspot: true } }),
     defineField({ name: "externalUrl", title: "External publication URL", type: "url" }),

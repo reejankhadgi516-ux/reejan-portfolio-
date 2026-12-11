@@ -3,6 +3,7 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { schemaTypes } from "./src/sanity/schema";
+import PreparedProjectImport from "./src/sanity/PreparedProjectImport";
 
 export default defineConfig({
   name: "reejan-portfolio",
@@ -10,6 +11,7 @@ export default defineConfig({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "missingProjectId",
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
   basePath: "/admin",
+  tools: (previous) => [...previous, { name: "prepared-import", title: "Import projects", component: PreparedProjectImport }],
   plugins: [structureTool({
     structure: (S) => S.list().title("Portfolio editor").items([
       S.listItem().title("Start here · Site, photos & contact").id("siteSettings").child(S.document().schemaType("siteSettings").documentId("siteSettings")),
