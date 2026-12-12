@@ -4,7 +4,7 @@ import { createClient } from "next-sanity";
 import { disciplines, education, experience, projects, site, journalEntries, musicEntries, type Project } from "@/data/portfolio";
 
 export type JournalEntry = { slug: string; title: string; excerpt?: string; preview?: string; body?: Array<{ _type: string; children?: Array<{ text?: string }> }>; cover?: string; externalUrl?: string };
-export type MusicEntry = { title: string; description?: string; image?: string };
+export type MusicEntry = { title: string; description?: string; image?: string; imageAspectRatio?: number };
 export type PortfolioContent = { site: typeof site; projects: Project[]; experience: typeof experience; education: typeof education; disciplines: typeof disciplines; journal: JournalEntry[]; music: MusicEntry[] };
 
 const fallback: PortfolioContent = { site, projects, experience, education, disciplines, journal: journalEntries, music: musicEntries };
@@ -27,7 +27,7 @@ const query = `{
   "experience": *[_type == "experienceEntry"]|order(order asc){place,detail,"images":gallery[].asset->url,"projectSlug":project->slug.current},
   "education": *[_type == "educationEntry"]|order(order asc){title,detail},
   "journal": *[_type == "journalEntry"]|order(order asc){title,"slug":slug.current,excerpt,preview,body,"cover":cover.asset->url,externalUrl},
-  "music": *[_type == "musicEntry"]|order(order asc){title,description,"image":image.asset->url},
+  "music": *[_type == "musicEntry"]|order(order asc){title,description,"image":image.asset->url,"imageAspectRatio":image.asset->metadata.dimensions.aspectRatio},
   "skills": *[_type == "skill"]|order(order asc){title,discipline}
 }`;
 
