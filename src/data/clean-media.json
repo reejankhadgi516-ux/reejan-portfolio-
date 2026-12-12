@@ -1,10 +1,12 @@
 {
-  "/images/bytecode-website.webp": "/images/bytecode-website-content.webp",
-  "dd1e796a2f9ad46da9f16f29152bc0f7683bad25": "/images/bytecode-website-content.webp",
-  "/images/bytecode-content.webp": "/images/bytecode-content-content.webp",
-  "40ef2045c8183e53a03278a651aaf8828c781ca0": "/images/bytecode-content-content.webp",
-  "/images/halkhabar-jobs.webp": "/images/halkhabar-jobs-clean.webp",
-  "aa68ecf99532674eccf13d61334b13b5769d698a": "/images/halkhabar-jobs-clean.webp",
+  "/images/bytecode-website.webp": "/images/bytecode-website-sharp.webp",
+  "dd1e796a2f9ad46da9f16f29152bc0f7683bad25": "/images/bytecode-website-sharp.webp",
+  "/images/bytecode-content.webp": "/images/bytecode-articles-sharp.webp",
+  "40ef2045c8183e53a03278a651aaf8828c781ca0": "/images/bytecode-articles-sharp.webp",
+  "/images/halkhabar-jobs.webp": "/images/halkhabar-jobs-sharp.webp",
+  "aa68ecf99532674eccf13d61334b13b5769d698a": "/images/halkhabar-jobs-sharp.webp",
   "/images/bytecode-instagram-cms.webp": "/images/bytecode-instagram-cms-clean.webp",
-  "2378cceff8a147b7ffe3cd393d137404952a50f5": "/images/bytecode-instagram-cms-clean.webp"
+  "2378cceff8a147b7ffe3cd393d137404952a50f5": "/images/bytecode-instagram-cms-clean.webp",
+  "/images/halkhabar-latest.webp": "/images/halkhabar-latest-sharp.webp",
+  "ce365cb50ad783152fb94eea286bec2c85ff8b4c": "/images/halkhabar-latest-sharp.webp"
 }
