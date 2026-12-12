@@ -10,7 +10,7 @@ export const site = {
   phone: "+977 9864598891",
   showPhone: true,
   resumeUrl: "/Reejan_Khadgi_Resume_Updated.pdf",
-  socialLinks: [{ label: "Medium", url: "https://medium.com/@reejankhadgi.516" }],
+  socialLinks: [{ label: "Medium", url: "https://medium.com/@reejankhadgi.516" }, { label: "LinkedIn", url: "https://www.linkedin.com/in/reejan-khadgi-2956a8324/" }],
   titles: ["Graphic Designer", "Digital Marketer", "CMS & Content Curator", "Creative Writer", "Musician"],
   introduction: "I work across graphic design, social media, website content, and the arts, bringing care to both how ideas look and how they reach people.",
   writingUrl: "https://medium.com/@reejankhadgi.516/time-8797bdc2a535",
