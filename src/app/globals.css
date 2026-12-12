@@ -412,3 +412,7 @@ main h2,main h3,.stacked-copy h3{font-weight:520;letter-spacing:-.03em;line-heig
 .case-gallery-grid button span{max-width:calc(100% - 28px);line-height:1.5;text-align:left}
 .detail-grid{gap:0 5vw}.detail-grid p,.detail-grid li{font-family:var(--sans);font-size:clamp(16px,1.5vw,21px);line-height:1.7;letter-spacing:0}
 @media(max-width:700px){.footer-signature-artistic{font-size:16vw}.detail-content h1{overflow-wrap:anywhere}.detail-summary{font-size:15px}.sample-navigation{gap:8px 18px}.sample-navigation a{font-size:11px}}
+.practice-notes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,7vw,100px);padding-top:20px;border-top:1px solid var(--line)}
+.practice-notes h2{font-size:clamp(30px,4vw,52px);margin:20px 0}.practice-notes ul{padding-left:20px;line-height:2;font-size:15px}.practice-notes h3{font-size:20px;line-height:1.4}.practice-notes p{font-size:15px;line-height:1.75;color:var(--muted);max-width:60ch}.practice-notes article{padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.practice-notes{grid-template-columns:1fr;gap:38px}.practice-notes h3{font-size:18px}.practice-notes p{font-size:14px}}
+.page-breadcrumbs{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:11px;line-height:1.6;color:var(--muted);padding:24px max(5.3vw,24px) 0}.page-breadcrumbs a:hover{color:var(--accent)}.detail-content>.page-breadcrumbs{padding:0;margin-bottom:28px}

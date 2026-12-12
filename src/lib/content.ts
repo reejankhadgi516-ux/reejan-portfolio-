@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 
 import { createClient } from "next-sanity";
 import { cleanProjectImage } from "./project-media";
@@ -33,7 +34,7 @@ const query = `{
   "skills": *[_type == "skill"]|order(order asc){title,discipline}
 }`;
 
-export async function getPortfolioContent(): Promise<PortfolioContent> {
+export const getPortfolioContent = cache(async (): Promise<PortfolioContent> => {
   const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
   const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
   if (!projectId || !dataset) return fallback;
@@ -77,4 +78,4 @@ export async function getPortfolioContent(): Promise<PortfolioContent> {
     console.error("Sanity content could not be loaded; showing bundled content.", error);
     return fallback;
   }
-}
+});

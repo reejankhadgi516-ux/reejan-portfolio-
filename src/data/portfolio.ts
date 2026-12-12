@@ -22,9 +22,9 @@ export const site = {
 };
 
 export const disciplines = [
-  { number: "01", title: "Graphic Design", href: "/work?category=design", short: "Visual ideas, made tangible.", skills: ["Social media design", "Campaign graphics", "Featured images", "Digital assets"] },
-  { number: "02", title: "Digital Marketing", href: "/work?category=marketing", short: "The message meets its audience.", skills: ["Social media management", "Meta Ads support", "Content planning", "SEO & content auditing"] },
-  { number: "03", title: "CMS Management", href: "/work?category=cms", short: "Thoughtful content, well kept.", skills: ["Website content management", "Content publishing", "Tour and jobs content", "Content organization"] },
+  { number: "01", title: "Graphic Design", href: "/graphic-design", short: "Visual ideas, made tangible.", skills: ["Social media design", "Campaign graphics", "Featured images", "Digital assets"] },
+  { number: "02", title: "Digital Marketing", href: "/digital-marketing", short: "The message meets its audience.", skills: ["Social media management", "Meta Ads support", "Content planning", "SEO & content auditing"] },
+  { number: "03", title: "CMS Management", href: "/cms-content-management", short: "Thoughtful content, well kept.", skills: ["Website content management", "Content publishing", "Tour and jobs content", "Content organization"] },
   { number: "04", title: "Creative Arts", href: "/journal", short: "A space to stay curious.", skills: ["Creative writing", "Poetry", "Guitar & music", "Live performance"] },
 ];
 

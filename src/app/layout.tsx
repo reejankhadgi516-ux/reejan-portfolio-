@@ -3,6 +3,7 @@ import { site } from "@/data/portfolio";
 import { getPortfolioContent } from "@/lib/content";
 import "./globals.css";
 import { SiteSettingsProvider } from "@/components/SiteSettingsProvider";
+import { StructuredData } from "@/components/StructuredData";
 
 export async function generateMetadata(): Promise<Metadata> {
   const current = (await getPortfolioContent()).site;
@@ -18,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const current = (await getPortfolioContent()).site;
-  const person = { "@context": "https://schema.org", "@type": "Person", name: current.name, url: site.domain, image: new URL(current.heroImage, site.domain).toString(), email: current.email, ...(current.showPhone ? { telephone: current.phone } : {}), homeLocation: { "@type": "Place", name: current.location }, sameAs: current.socialLinks.map((link) => link.url) };
-  return <html lang="en" data-scroll-behavior="smooth"><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} /><SiteSettingsProvider value={current}>{children}</SiteSettingsProvider></body></html>;
+  const person = { "@type": "Person", "@id": `${site.domain}/#person`, name: current.name, alternateName: "A_reason", url: site.domain, image: new URL(current.heroImage, site.domain).toString(), description: current.introduction, knowsAbout: ["Graphic design", "Social media management", "CMS content publishing", "Digital marketing", "Creative writing", "Guitar and live performance"], email: current.email, ...(current.showPhone ? { telephone: current.phone } : {}), homeLocation: { "@type": "Place", name: current.location }, sameAs: [...new Set([current.mediumProfileUrl, ...current.socialLinks.map((link) => link.url)])] };
+  const data = { "@context": "https://schema.org", "@graph": [person, { "@type": "WebSite", "@id": `${site.domain}/#website`, name: "Reejan Khadgi", alternateName: "Reejan Khadgi Portfolio", url: site.domain, inLanguage: "en", publisher: { "@id": `${site.domain}/#person` } }] };
+  return <html lang="en" data-scroll-behavior="smooth"><body><StructuredData data={data}/><SiteSettingsProvider value={current}>{children}</SiteSettingsProvider></body></html>;
 }
