@@ -53,6 +53,8 @@ export const schemaTypes = [
   defineType({ name: "experienceEntry", title: "Experience", type: "document", fields: [
     defineField({ name: "place", title: "Organization or area", type: "string", validation: (R) => R.required() }),
     defineField({ name: "detail", title: "Verified responsibilities", type: "text" }),
+    defineField({ name: "gallery", title: "Experience photos", type: "array", of: [{ type: "image", options: { hotspot: true } }] }),
+    defineField({ name: "project", title: "Related work sample", type: "reference", to: [{ type: "project" }] }),
     defineField({ name: "order", title: "Display order", type: "number" }),
   ] }),
   defineType({ name: "educationEntry", title: "Education & certifications", type: "document", fields: [

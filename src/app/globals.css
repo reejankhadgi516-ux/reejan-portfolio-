@@ -364,3 +364,38 @@ main h2,main h3,.stacked-copy h3{font-weight:520;letter-spacing:-.03em;line-heig
 .portal-artwork img{object-fit:contain}
 .stacked-project{margin-bottom:clamp(90px,18svh,180px)}
 @media(max-width:700px){.portal-destination{grid-template-columns:1fr;align-content:center;gap:7cqw;padding:10cqw}.portal-copy{gap:3cqw}.portal-copy strong{font-size:10cqw}.portal-artwork{height:48dvh;min-height:45cqw;max-height:50dvh}.portal-copy>span{font-size:9px}.stacked-project{margin-bottom:12svh}}
+
+/* Make the doorway action clear before the first interaction. */
+.doors-section .door-invitation{display:flex;flex-direction:column;gap:12px;line-height:1.5}
+.door-invitation strong{color:var(--accent);font-weight:600;font-size:15px}
+.door-invitation>span{font-size:12px;color:var(--ink)}
+.door-invitation>span>span{display:inline-block;margin-left:5px;color:var(--accent);font-size:20px;vertical-align:middle}
+.door-prompt{align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:16px;background:#f7edda;color:#40382e;padding:10px 13px;font-weight:600;border-radius:3px}
+.door-face:focus-visible .door-prompt,.door-face:hover .door-prompt{background:#fffaf1}
+.main-nav a[aria-current=page]{color:var(--accent)}
+@media(max-width:700px){.door-invitation strong{font-size:14px}.door-prompt{font-size:10px;min-height:36px;padding:8px 10px}}
+
+.experience-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 16px;align-items:start}.experience-gallery a{background:var(--paper-deep)}.experience-gallery img{width:100%;height:220px;object-fit:contain}.experience-project-link{display:inline-flex;gap:20px;align-items:center;font-size:12px;color:var(--accent);padding:10px 0;border-bottom:1px solid var(--line)}.music-photos .music-artwork{grid-column:1/-1;max-width:780px;width:100%;margin:20px auto}.music-photos .music-artwork>div{aspect-ratio:1122/1402;height:auto;background:var(--paper-deep)}.music-photos .music-artwork img{object-fit:contain}.music-artwork>p{font-size:14px;line-height:1.7;color:var(--muted);max-width:55ch}@media(max-width:700px){.experience-gallery img{height:175px}.music-photos .music-artwork{margin-top:10px}.experience-project-link{font-size:11px}}
+
+.entry:has(.experience-gallery){grid-template-columns:1fr;gap:16px}.entry:has(.experience-gallery) .experience-gallery img{height:clamp(210px,24vw,330px)}
+
+/* Compact editorial rhythm for the Experience and Music pages only. */
+.experience-section{padding-top:72px;padding-bottom:76px}
+.experience-heading{display:flex;justify-content:space-between;align-items:center;gap:36px;margin:40px 0 46px;max-width:1000px}
+.experience-heading h1{font-size:clamp(42px,5.4vw,72px);line-height:1.08;margin:0;letter-spacing:-.04em}
+.experience-heading h1 em{color:var(--accent)}
+.experience-heading p{max-width:46ch;font-size:15px;line-height:1.65;color:var(--muted);margin:18px 0 0}
+.experience-heading figure{flex:0 0 190px;margin:0}.experience-heading img{width:190px;height:145px;object-fit:cover;object-position:center 68%}
+.experience-heading figcaption{font-size:9px;letter-spacing:.12em;margin-top:8px;color:var(--muted)}
+.experience-content{max-width:1000px}.experience-content h2{font-size:10px;letter-spacing:.14em;font-weight:650;line-height:1.4;margin:0 0 14px}
+.experience-row{display:grid;grid-template-columns:minmax(170px,28%) minmax(0,1fr);gap:28px;border-top:1px solid #c6bdae;padding:23px 0}
+.experience-row h3{font-size:19px;font-weight:550;line-height:1.3;margin:0;letter-spacing:-.02em}
+.experience-row p,.experience-education p{font-size:14px;line-height:1.65;color:var(--muted);margin:0;max-width:65ch}
+.experience-row .experience-gallery{max-width:460px;margin:18px 0 8px;gap:14px}.experience-row .experience-gallery img{height:210px}
+.experience-education{margin-top:36px}.education-rows{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.education-rows article{padding:19px 0;border-top:1px solid #c6bdae}.education-rows h3{font-size:16px;line-height:1.35;margin:0 0 7px;letter-spacing:-.015em}
+.music-page .editorial-opening{margin:42px 0 44px;gap:32px}.music-page .editorial-opening h1{font-size:clamp(42px,5.4vw,72px);line-height:1.08}.music-page .editorial-opening>p:last-child{font-size:15px;line-height:1.65}
+.music-page .music-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;max-width:1000px;margin:0 0 42px;align-items:start}
+.music-photos figure:nth-child(2){padding-top:0}.music-page .music-photos figure>div{height:clamp(240px,27vw,330px);aspect-ratio:auto;background:#e5d9c8}.music-page .music-photos img{object-fit:contain}
+.music-page .music-photos .music-artwork{grid-column:auto;max-width:none;width:auto;margin:0}.music-page .music-artwork>p{font-size:12px;line-height:1.6;margin:12px 0 0}.music-photos figcaption{font-size:9px;line-height:1.5;letter-spacing:.08em}
+@media(max-width:700px){.experience-section{padding-top:48px;padding-bottom:54px}.experience-heading{gap:18px;margin:28px 0 32px;align-items:start}.experience-heading h1{font-size:42px}.experience-heading p{font-size:13px;margin-top:14px}.experience-heading figure{flex-basis:100px;margin-top:5px}.experience-heading img{width:100px;height:125px}.experience-heading figcaption{font-size:7px}.experience-row{grid-template-columns:1fr;gap:9px;padding:20px 0}.experience-row h3{font-size:18px}.experience-row p,.experience-education p{font-size:13px}.experience-row .experience-gallery{max-width:360px;gap:10px;margin-top:14px}.experience-row .experience-gallery img{height:180px}.experience-education{margin-top:28px}.education-rows{grid-template-columns:1fr}.education-rows article{padding:16px 0}.education-rows h3{font-size:15px}.music-page .editorial-opening{margin:32px 0}.music-page .editorial-opening h1{font-size:46px}.music-page .editorial-opening>p:last-child{font-size:13px;margin-top:18px}.music-page .music-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.music-page .music-photos figure>div{height:210px}.music-page .music-photos .music-artwork{grid-column:1/-1;width:100%;max-width:280px;justify-self:center}.music-page .music-photos .music-artwork>div{height:350px}.music-page .music-artwork>p{font-size:12px}}
+@media(max-width:360px){.experience-heading{display:block}.experience-heading figure{display:none}.music-page .music-photos figure>div{height:180px}.music-photos figcaption{font-size:8px}}

@@ -24,7 +24,8 @@ for (let i = 0; i < paths.length; i += 4) {
   await Promise.all(paths.slice(i, i + 4).map(async path => {
     const result = await request(base + path);
     const html = await result.text();
-    routes.push({ path, status: result.status, title: html.match(/<title>(.*?)<\/title>/s)?.[1] || "", h1Count: (html.match(/<h1\b/g) || []).length });
+    const streamedNotFound = result.status === 200 && html.includes("NEXT_HTTP_ERROR_FALLBACK;404") && html.includes("This page could not be found") && /<meta[^>]*name="robots"[^>]*content="noindex"/.test(html);
+    routes.push({ path, status: result.status, streamedNotFound, title: html.match(/<title>(.*?)<\/title>/s)?.[1] || "", h1Count: (html.match(/<h1\b/g) || []).length });
   }));
 }
 console.log("Checking original résumé…");
@@ -45,4 +46,4 @@ const result = {
 };
 fs.writeFileSync("final-audit.json", JSON.stringify(result, null, 2));
 console.log(JSON.stringify(result, null, 2));
-if (routes.some(r => r.status !== (r.path === "/work/does-not-exist" ? 404 : 200)) || localHash !== remoteHash) process.exitCode = 1;
+if (routes.some(r => r.path === "/work/does-not-exist" ? !(r.status === 404 || r.streamedNotFound) : r.status !== 200) || localHash !== remoteHash) process.exitCode = 1;

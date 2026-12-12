@@ -1,13 +1,13 @@
 import "server-only";
 
 import { createClient } from "next-sanity";
-import { disciplines, education, experience, projects, site, journalEntries, type Project } from "@/data/portfolio";
+import { disciplines, education, experience, projects, site, journalEntries, musicEntries, type Project } from "@/data/portfolio";
 
 export type JournalEntry = { slug: string; title: string; excerpt?: string; preview?: string; body?: Array<{ _type: string; children?: Array<{ text?: string }> }>; cover?: string; externalUrl?: string };
 export type MusicEntry = { title: string; description?: string; image?: string };
 export type PortfolioContent = { site: typeof site; projects: Project[]; experience: typeof experience; education: typeof education; disciplines: typeof disciplines; journal: JournalEntry[]; music: MusicEntry[] };
 
-const fallback: PortfolioContent = { site, projects, experience, education, disciplines, journal: journalEntries, music: [] };
+const fallback: PortfolioContent = { site, projects, experience, education, disciplines, journal: journalEntries, music: musicEntries };
 const readableCopy = (value: string) => value.replace(/\s*[—–]\s*/g, ", ");
 
 type RemoteProject = Partial<Project> & { slug?: string; hidden?: boolean; featuredOrder?: number; extraImages?: string[] };
@@ -24,7 +24,7 @@ type RemoteContent = {
 const query = `{
   "settings": *[_type == "siteSettings"][0]{name,headline,heroDescription,aboutHeadline,titles,introduction,email,phone,showPhone,location,writingUrl,mediumProfileUrl,socialLinks,seoDescription,"heroImageUrl":heroImage.asset->url,"aboutImageUrl":aboutImage.asset->url,"musicImageUrl":musicImage.asset->url,"liveImageUrl":liveImage.asset->url,"resumeUrl":resume.asset->url},
   "projects": *[_type == "project"]{title,"slug":slug.current,organization,"category":coalesce(categoryRef->title,category),filters,visual,"image":image.asset->url,"extraImages":gallery[].asset->url,role,overview,objective,responsibilities,process,outcomes,sourceUrl,featuredOrder,hidden},
-  "experience": *[_type == "experienceEntry"]|order(order asc){place,detail},
+  "experience": *[_type == "experienceEntry"]|order(order asc){place,detail,"images":gallery[].asset->url,"projectSlug":project->slug.current},
   "education": *[_type == "educationEntry"]|order(order asc){title,detail},
   "journal": *[_type == "journalEntry"]|order(order asc){title,"slug":slug.current,excerpt,preview,body,"cover":cover.asset->url,externalUrl},
   "music": *[_type == "musicEntry"]|order(order asc){title,description,"image":image.asset->url},
