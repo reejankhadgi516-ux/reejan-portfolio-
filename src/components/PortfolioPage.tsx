@@ -8,6 +8,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { disciplines, education, experience, projectFilters, projects, homeWorkSelection, site, type Project } from "@/data/portfolio";
 import type { PortfolioContent } from "@/lib/content";
+import { projectSampleHref, projectSampleTitle } from "@/lib/project-media";
 import { useSiteSettings } from "./SiteSettingsProvider";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -180,9 +181,9 @@ function DesignExhibition({ items }: { items: Project[] }) {
   return <div className="design-exhibition">{scenes.map(({project,image,i}, n) => <Reveal className="exhibition-piece" key={image}><div className="exhibition-caption"><span>{String(n+1).padStart(2,"0")} / {project.category}</span><Link href={`/work/${project.slug}`}>{project.title} <Arrow diagonal/></Link></div><Link className="exhibition-art" href={`/work/${project.slug}`} aria-label={`View ${project.title}, artwork ${i+1}`}><Image src={image} alt={`${project.title} | supplied artwork ${i+1}`} width={1800} height={1400} sizes="(max-width:700px) 90vw, 85vw"/></Link></Reveal>)}</div>;
 }
 
-function StackedWork({ items, allViews = false }: {items: Project[]; allViews?: boolean}) {
-  const scenes = items.flatMap(project => [{project,image:project.image,detail:0}, ...(allViews ? project.extraImages ?? [] : []).map((image,i)=>({project,image,detail:i+1}))]);
-  return <div className="stacked-work">{scenes.map(({project,image,detail},i)=><article className="stacked-project" style={{zIndex:i+1}} key={`${project.slug}-${project.title}-${detail}`}><div className="stacked-copy"><div className="stacked-meta"><span>{String(i+1).padStart(2,"0")} / {String(scenes.length).padStart(2,"0")}</span><span>{project.category}</span></div><div><h3>{project.title}</h3><p className="stacked-role">{project.role}</p><p>{project.overview}</p></div><Link className="stacked-link" href={`/work/${project.slug}`}>Explore project <Arrow diagonal/></Link></div><Link className="stacked-art" href={`/work/${project.slug}`} aria-label={`Explore ${project.title}${detail ? ` artwork ${detail+1}` : ""}`}>{project.visual === "travel" || project.slug === "himalaya-heart-cms" ? <ProjectVisual project={project}/> : image ? <Image src={image} alt={`${project.title} | original work sample ${detail+1}`} fill sizes="(max-width:700px) 90vw, 55vw"/> : <ProjectVisual project={project}/>}</Link></article>)}</div>;
+function StackedWork({ items, allViews = false }: {items: (Project & { selectedImageIndex?: number })[]; allViews?: boolean}) {
+  const scenes = items.flatMap(project => [{project,image:project.image,detail:project.selectedImageIndex ?? 0}, ...(allViews ? project.extraImages ?? [] : []).map((image,i)=>({project,image,detail:i+1}))]);
+  return <div className="stacked-work">{scenes.map(({project,image,detail},i)=><article className="stacked-project" style={{zIndex:i+1}} key={`${project.slug}-${project.title}-${detail}`}><div className="stacked-copy"><div className="stacked-meta"><span>{String(i+1).padStart(2,"0")} / {String(scenes.length).padStart(2,"0")}</span><span>{project.category}</span></div><div><h3>{detail ? projectSampleTitle(project.slug, project.title, detail) : project.title}</h3><p className="stacked-role">{detail ? `${project.title} · ${project.role}` : project.role}</p><p>{project.overview}</p></div><Link className="stacked-link" href={projectSampleHref(project.slug, detail)}>Explore project <Arrow diagonal/></Link></div><Link className="stacked-art" href={projectSampleHref(project.slug, detail)} aria-label={`Explore ${project.title}${detail ? ` artwork ${detail+1}` : ""}`}>{project.visual === "travel" || project.slug === "himalaya-heart-cms" ? <ProjectVisual project={project}/> : image ? <Image src={image} alt={`${project.title} | original work sample ${detail+1}`} fill sizes="(max-width:700px) 90vw, 55vw"/> : <ProjectVisual project={project}/>}</Link></article>)}</div>;
 }
 
 export function Work({ category, items = projects }: { category?: string; items?: Project[] }) {
@@ -214,9 +215,12 @@ export function Contact({ data = site }: { data?: typeof site }) {
 }
 
 function FooterSignature() {
+  const pathname = usePathname();
+  const artistic = pathname === "/music" || pathname === "/journal" || pathname.startsWith("/journal/");
+  const signature = artistic ? "A_reason" : "REEJAN";
   const [near, setNear] = useState<number | null>(null);
   const reduced = useReducedMotion();
-  return <Link className="footer-signature" href="/" aria-label="Reejan Khadgi home" onPointerLeave={() => setNear(null)} onBlur={() => setNear(null)}>{Array.from("REEJAN").map((letter,i) => <motion.span key={i} aria-hidden="true" onPointerEnter={() => setNear(i)} onPointerDown={() => setNear(i)} animate={{y: reduced || near === null ? 0 : -Math.max(0, 1-Math.abs(i-near)/3)*24, rotate:reduced || near === null ? 0 : (i-near)*Math.max(0,1-Math.abs(i-near)/3)*3, color:near === i ? "var(--accent)" : "var(--ink)"}} transition={{type:"spring",stiffness:240,damping:13}}>{letter === " " ? "\u00a0" : letter}</motion.span>)}</Link>;
+  return <Link className={`footer-signature${artistic ? " footer-signature-artistic" : ""}`} href={artistic ? "/journal" : "/"} aria-label={artistic ? "A_reason · Writing and music by Reejan Khadgi" : "Reejan Khadgi home"} onPointerLeave={() => setNear(null)} onBlur={() => setNear(null)}>{Array.from(signature).map((letter,i) => <motion.span key={i} aria-hidden="true" onPointerEnter={() => setNear(i)} onPointerDown={() => setNear(i)} animate={{y: reduced || near === null ? 0 : -Math.max(0, 1-Math.abs(i-near)/3)*24, rotate:reduced || near === null ? 0 : (i-near)*Math.max(0,1-Math.abs(i-near)/3)*3, color:near === i ? "var(--accent)" : "var(--ink)"}} transition={{type:"spring",stiffness:240,damping:13}}>{letter === " " ? "\u00a0" : letter}</motion.span>)}</Link>;
 }
 
 export function SiteFooter() {
@@ -228,7 +232,7 @@ export function FeaturedWork({ items = projects }: { items?: Project[] }) {
   const featured = homeWorkSelection.flatMap((selection) => {
     const project = items.find(item => item.slug === selection.slug);
     if (!project) return [];
-    return [{ ...project, title: selection.title || project.title, role: selection.role || project.role, overview: selection.overview || project.overview, image: selection.galleryIndex === undefined ? project.image : project.extraImages?.[selection.galleryIndex] || projects.find(item => item.slug === selection.slug)?.extraImages?.[selection.galleryIndex] || project.image, extraImages: [] }];
+    return [{ ...project, selectedImageIndex: selection.galleryIndex === undefined ? 0 : selection.galleryIndex + 1, title: selection.title || project.title, role: selection.role || project.role, overview: selection.overview || project.overview, image: selection.galleryIndex === undefined ? project.image : project.extraImages?.[selection.galleryIndex] || projects.find(item => item.slug === selection.slug)?.extraImages?.[selection.galleryIndex] || project.image, extraImages: [] }];
   });
   return <section id="selected-work" className="work-section section-pad featured-work"><Reveal className="work-heading"><SectionLabel number="03 /">Selected work</SectionLabel><div><h2>Ideas in<br/><em>many forms.</em></h2><p>A small selection of design and content work. Explore the full collection for every project and its story.</p></div></Reveal><StackedWork items={featured}/><Link className="all-work-cta" href="/work"><span>Explore every project</span><span>{String(items.length).padStart(2, "0")} CONTRIBUTIONS · FULL CASE STUDIES</span><Arrow diagonal/></Link></section>;
 }

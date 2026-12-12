@@ -1,13 +1,15 @@
 import "server-only";
 
 import { createClient } from "next-sanity";
+import { cleanProjectImage } from "./project-media";
 import { disciplines, education, experience, projects, site, journalEntries, musicEntries, type Project } from "@/data/portfolio";
 
 export type JournalEntry = { slug: string; title: string; excerpt?: string; preview?: string; body?: Array<{ _type: string; children?: Array<{ text?: string }> }>; cover?: string; externalUrl?: string };
 export type MusicEntry = { title: string; description?: string; image?: string; imageAspectRatio?: number };
 export type PortfolioContent = { site: typeof site; projects: Project[]; experience: typeof experience; education: typeof education; disciplines: typeof disciplines; journal: JournalEntry[]; music: MusicEntry[] };
 
-const fallback: PortfolioContent = { site, projects, experience, education, disciplines, journal: journalEntries, music: musicEntries };
+const cleanProject = (project: Project): Project => ({ ...project, image: project.image ? cleanProjectImage(project.image) : project.image, extraImages: project.extraImages?.map(cleanProjectImage) });
+const fallback: PortfolioContent = { site, projects: projects.map(cleanProject), experience, education, disciplines, journal: journalEntries, music: musicEntries };
 const readableCopy = (value: string) => value.replace(/\s*[—–]\s*/g, ", ");
 
 type RemoteProject = Partial<Project> & { slug?: string; hidden?: boolean; featuredOrder?: number; extraImages?: string[] };
@@ -68,6 +70,7 @@ export async function getPortfolioContent(): Promise<PortfolioContent> {
       halkhabar.role = "CMS publishing · Graphic design · Jobs content";
       halkhabar.responsibilities = [...new Set([...halkhabar.responsibilities, "CMS content management", "Graphic design & featured images"])];
     }
+    mergedProjects.forEach((project, index) => { mergedProjects[index] = cleanProject(project); });
     const managedDisciplines = cmsReady ? disciplines.map((discipline) => ({ ...discipline, skills: (content.skills ?? []).filter((skill) => skill.discipline === discipline.title).map((skill) => skill.title) })) : disciplines;
     return { site: mergedSite, projects: mergedProjects, experience: cmsReady ? content.experience ?? [] : experience, education: cmsReady ? content.education ?? [] : education, disciplines: managedDisciplines, journal: [...(content.journal ?? []), ...journalEntries.filter(entry => !(content.journal ?? []).some(remote => remote.slug === entry.slug || remote.externalUrl?.split("?")[0] === entry.externalUrl))].map(entry => { const bundled = journalEntries.find(item => item.slug === entry.slug || item.externalUrl === entry.externalUrl?.split("?")[0]); return {...entry, cover: entry.cover || bundled?.cover, preview: entry.preview || bundled?.preview}; }), music: content.music ?? [] };
   } catch (error) {
