@@ -100,7 +100,7 @@ export const journalEntries = [
 export type ExperienceEntry = { place: string; detail: string; images?: string[]; projectSlug?: string };
 export const experience: ExperienceEntry[] = [
   { place: "Maya Wears", detail: "Photoshoot and modeling collaboration with the clothing brand, shown through a studio portrait and Denim Dynamo product imagery.", images: ["/images/maya-wears-portrait.webp", "/images/maya-wears-denim.webp"], projectSlug: "maya-wears" },
-  { place: "Bytecode Developers", detail: "Digital Marketing & Creative Intern. Branded social graphics, CMS publishing, website content, SEO metadata and audits, social media management, and Meta Ads support." },
+  { place: "Bytecode Developers", detail: "Graphic design, branded social media content, CMS publishing and website content management, SEO metadata and content audits, social media management, and Meta Ads support." },
   { place: "SN Second-Hand Books", detail: "Book supply, product handling and sales, and relationships with publishers and customers." },
   { place: "Arossence & Herbal Products", detail: "Product promotion and event participation at Area13 marketplace and cultural events." },
   { place: "Live events", detail: "Band performances with local artists, guitar, and live music." },

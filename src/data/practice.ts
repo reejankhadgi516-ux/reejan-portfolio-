@@ -24,9 +24,9 @@ export const practices = {
   marketing: {
     path: "/digital-marketing", title: "Design meets digital communication.",
     seoTitle: "Digital Marketing & Social Content Portfolio, Nepal",
-    description: "Reejan Khadgi's digital marketing and social content portfolio from Kathmandu, Nepal: design support, social publishing, Meta Ads internship and content auditing.",
-    introduction: "My digital work connects visual communication with day-to-day publishing. Experience at Bytecode Developers includes social media management, graphic design, a Meta Ads internship and website content support. This collection shows that practical contribution without unverified campaign metrics.",
-    scope: ["Social content design and publishing support", "Social media content management", "Meta Ads internship experience", "SEO and website content auditing support"],
+    description: "Reejan Khadgi's digital marketing and social content portfolio from Kathmandu, Nepal: design support, social publishing, Meta Ads support and content auditing.",
+    introduction: "My digital work connects visual communication with day-to-day publishing. Experience at Bytecode Developers includes social media management, graphic design, Meta Ads support and website content support. This collection shows that practical contribution without unverified campaign metrics.",
+    scope: ["Social content design and publishing support", "Social media content management", "Meta Ads support", "SEO and website content auditing support"],
     questions: [
       { question: "Are campaign results shown in the portfolio?", answer: "Only verified outcomes belong in a case study. Where performance data has not been provided, the portfolio explains the objective, responsibilities and creative process without inventing reach, leads or sales." },
       { question: "Can a project combine design and content work?", answer: "Yes. An enquiry can cover social visuals alongside captions, publishing or website content updates. The exact responsibilities, access requirements and deliverables should be agreed before work begins." },
