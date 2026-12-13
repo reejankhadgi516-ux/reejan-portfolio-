@@ -19,6 +19,10 @@ Run `node scripts/audit-seo.mjs` against the local development server. It checks
 
 On 12 December 2026, domain ownership was verified, the sitemap was accepted with Success and 20 URLs were discovered. A homepage indexing request was accepted. This is a submission record, not proof of current indexing or ranking. Subsequent new pages enter the same dynamic sitemap automatically.
 
+On 13 December 2026, Search Console URL Inspection confirmed that the homepage is on Google and indexed. The sitemap report showed Success with 23 discovered pages. The available Performance report showed zero clicks, zero impressions and no query rows; the indexing overview was still processing. These are separate signals: discovered pages are not necessarily indexed pages, and homepage indexing does not establish a position for a competitive search query.
+
+Three existing, published Sanity documents were expanded: Bytecode social design, Halkhabarnews jobs content and Boundless Adventure CMS work. Their copy explains the objective, actual contribution and supplied samples without adding performance claims. The same copy is bundled for the existing offline fallback. The case-study layout separates contribution details from the narrative, preserves paragraph breaks and removes the repeated overview. No new project documents, images, tokens or external endorsements were created.
+
 ## Search themes
 
 * Reejan Khadgi portfolio
